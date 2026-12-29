@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WSPL Hosting Solutions</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+
+    <header class="navbar">
+
+        <div class="logo-area">
+            <img src="wspl-logo.png" alt="WSPL Logo" width="55">
+            <h1 class="logo">WSPL Hosting Solutions</h1>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#dashboard-buttons">Dashboard</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+
+        <section id="home" class="hero">
+
+            <div class="hero-content">
+
+                <h1>WSPL Web Hosting Solutions</h1>
+
+                <p>
+                    Fast, secure and affordable web hosting solutions
+                    with 24/7 customer support.
+                </p>
+
+                <a href="#pricing" class="btn">Get Started</a>
+
+            </div>
+
+            <div class="hero-image">
+                <img src="hero.jpeg" alt="Web Hosting">
+            </div>
+
+        </section>
+
+        <section id="features" class="card">
+
+            <h2>Our Features</h2>
+
+            <div class="features-grid">
+
+                <div class="feature-box">
+                    <h3>Fast Hosting</h3>
+                    <p>High-speed website performance.</p>
+                </div>
+
+                <div class="feature-box">
+                    <h3>Secure Servers</h3>
+                    <p>Reliable and secure server infrastructure.</p>
+                </div>
+
+                <div class="feature-box">
+                    <h3>24/7 Support</h3>
+                    <p>Customer support whenever you need help.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section id="pricing" class="card">
+
+            <h2>Our Hosting Plans</h2>
+
+            <div class="pricing-grid">
+
+                <article class="plan">
+
+                    <h3>Starter</h3>
+                    <h2>₹299/month</h2>
+
+                    <p>1 Website</p>
+                    <p>10 GB SSD Storage</p>
+                    <p>Basic Support</p>
+
+                    <button type="button" onclick="selectPlan('Starter', 299)">
+                        Choose Plan
+                    </button>
+
+                </article>
+
+
+                <article class="plan popular">
+
+                    <h3>Business</h3>
+                    <h2>₹499/month</h2>
+
+                    <p>10 Websites</p>
+                    <p>50 GB SSD Storage</p>
+                    <p>Priority Support</p>
+
+                    <button type="button" onclick="selectPlan('Business', 499)">
+                        Choose Plan
+                    </button>
+
+                </article>
+
+
+                <article class="plan">
+
+                    <h3>Pro</h3>
+                    <h2>₹899/month</h2>
+
+                    <p>Unlimited Websites</p>
+                    <p>100 GB SSD Storage</p>
+                    <p>Premium Support</p>
+
+                    <button type="button" onclick="selectPlan('Pro', 899)">
+                        Choose Plan
+                    </button>
+
+                </article>
+
+            </div>
+            <h2>Plan Comparison</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Features</th>
+                            <th>Starter</th>
+                            <th>Business</th>
+                            <th>Pro</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Price</td>
+                            <td>₹299</td>
+                            <td>₹499</td>
+                            <td>₹899</td>
+                        </tr>
+
+                        <tr>
+                            <td>Websites</td>
+                            <td>1</td>
+                            <td>10</td>
+                            <td>Unlimited</td>
+                        </tr>
+
+                        <tr>
+                            <td>Storage</td>
+                            <td>10 GB</td>
+                            <td>50 GB</td>
+                            <td>100 GB</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+            <div class="calculator">
+
+                <h2>Hosting Price Calculator</h2>
+
+                <label for="months">Number of Months:</label>
+
+                <input type="number" id="months" min="1" value="1">
+                <br>
+                <label for="price">Monthly Price:</label>
+
+                <input type="number" id="price" min="0" value="299">
+                <br>
+                <label for="servers">Number of Servers:</label>
+
+                <input type="number" id="servers" min="1" value="1">
+                <br>
+                <button type="button" id="calc">
+                    Calculate Total
+                </button>
+
+                <p id="total">Total: ₹0</p>
+
+            </div>
+
+        </section>
+        <section id="dashboard-buttons" class="card">
+
+            <h2>Management Dashboard</h2>
+
+            <p>Select a dashboard to manage your hosting services.</p>
+
+            <div class="dashboard-buttons">
+
+                <button type="button" class="dashboard-btn" onclick="showDashboard('servers-section')">
+
+                    <span class="dashboard-icon">🖥️</span>
+
+                    <h2>SERVER</h2>
+
+                    <p>View and manage all servers</p>
+
+                    <span>Explore Servers →</span>
+
+                </button>
+
+
+                <button type="button" class="dashboard-btn" onclick="showDashboard('client-section')">
+
+                    <span class="dashboard-icon">👤</span>
+
+                    <h2>CLIENT</h2>
+
+                    <p>View and manage client profiles</p>
+
+                    <span>Explore Clients →</span>
+
+                </button>
+
+            </div>
+
+        </section>
+        <section id="servers-section" class="card dashboard-page" hidden>
+
+            <button type="button" class="back-btn" onclick="goHome()">
+                ← Back to Main Page
+            </button>
+
+            <h2>Server Management Dashboard</h2>
+
+            <p>
+                Click any server to view its complete information.
+            </p>
+            <div class="summary">
+
+                <h3>Server Overview</h3>
+
+                <p>
+                    Total Servers:
+                    <span id="total-servers">0</span>
+                </p>
+
+                <p>
+                    Online Servers:
+                    <span id="online-servers">0</span>
+                </p>
+
+                <p>
+                    Down Servers:
+                    <span id="down-servers">0</span>
+                </p>
+
+            </div>
+            <h2>Available Servers</h2>
+
+            <div id="server-output" class="server-grid">
+            </div>
+
+        </section>
+        <section id="client-section" class="card dashboard-page" hidden>
+
+            <button type="button" class="back-btn" onclick="goHome()">
+                ← Back to Main Page
+            </button>
+
+            <h2>Client Management Dashboard</h2>
+
+            <p>
+                Click a client profile to view complete information.
+            </p>
+
+            <h2>Registered Clients</h2>
+
+            <div id="client-output">
+            </div>
+
+        </section>
+        <div id="details-popup" class="details-popup">
+
+            <div class="popup-content">
+
+                <button type="button" class="close-btn" onclick="closePopup()">
+                    ✕
+                </button>
+
+                <h2 id="popup-title">Details</h2>
+
+                <div id="popup-details">
+                </div>
+
+            </div>
+
+        </div>
+
+        <section id="contact" class="card">
+
+            <h2>Contact Us</h2>
+
+            <p>Email: support@wsplhosting.com</p>
+
+            <p>Phone: +91 9876543210</p>
+
+        </section>
+
+    </main>
+    <footer>
+
+        <p>
+            &copy; 2026 WSPL Hosting Solutions.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+    <script>
+
+        function showDashboard(sectionId) {
+
+            document.getElementById("dashboard-buttons").hidden = true;
+
+            document.getElementById("servers-section").hidden = true;
+
+            document.getElementById("client-section").hidden = true;
+
+            document.getElementById(sectionId).hidden = false;
+
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: "smooth"
+            });
+
+        }
+
+
+        function goHome() {
+
+            document.getElementById("servers-section").hidden = true;
+
+            document.getElementById("client-section").hidden = true;
+
+            document.getElementById("dashboard-buttons").hidden = false;
+
+            document.getElementById("dashboard-buttons").scrollIntoView({
+                behavior: "smooth"
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>
