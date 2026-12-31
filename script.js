@@ -527,3 +527,137 @@ if (applyPromoBtn) {
 
     });
 }
+
+ // Contact Sales Form Validation
+
+const contactForm = document.getElementById("contact-form");
+
+if (contactForm) {
+
+    const fields = [
+        {
+            id: "name",
+            errorId: "name-error"
+        },
+        {
+            id: "company",
+            errorId: "company-error"
+        },
+        {
+            id: "email",
+            errorId: "email-error"
+        },
+        {
+            id: "phone",
+            errorId: "phone-error"
+        },
+        {
+            id: "plan",
+            errorId: "plan-error"
+        },
+        {
+            id: "message",
+            errorId: "message-error"
+        }
+    ];
+
+    const status = document.getElementById("status");
+
+    // Validate one field
+    function validateField(field) {
+
+        const input = document.getElementById(field.id);
+        const error = document.getElementById(field.errorId);
+
+        const value = input.value.trim();
+
+        let errorMessage = "";
+
+        if (value === "") {
+
+            errorMessage = "This field is required";
+
+        } else if (
+            field.id === "email" &&
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+        ) {
+
+            errorMessage = "Please enter a valid email address";
+
+        } else if (
+            field.id === "phone" &&
+            !/^\d{10}$/.test(value)
+        ) {
+
+            errorMessage = "Please enter a valid 10-digit phone number";
+
+        }
+
+        error.textContent = errorMessage;
+
+        if (errorMessage !== "") {
+            input.classList.add("invalid");
+            return false;
+        } else {
+            input.classList.remove("invalid");
+            return true;
+        }
+    }
+
+    // Validate fields while typing
+    fields.forEach(function (field) {
+
+        const input = document.getElementById(field.id);
+
+        input.addEventListener("input", function () {
+
+            validateField(field);
+            status.textContent = "";
+
+        });
+
+        // Also validate when a select option changes
+        if (input.tagName === "SELECT") {
+
+            input.addEventListener("change", function () {
+
+                validateField(field);
+                status.textContent = "";
+
+            });
+
+        }
+
+    });
+
+    // Validate before submitting
+    contactForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        let isValid = true;
+
+        fields.forEach(function (field) {
+
+            if (!validateField(field)) {
+                isValid = false;
+            }
+
+        });
+
+        if (!isValid) {
+
+            status.textContent = "";
+            return;
+
+        }
+
+        status.textContent =
+            "Thank you! Your sales enquiry has been submitted successfully.";
+
+        status.style.color = "green";
+
+    });
+
+}
+
