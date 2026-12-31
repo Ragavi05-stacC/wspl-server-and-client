@@ -908,6 +908,7 @@ th {
     margin-top: 12px;
     font-weight: bold;
 }
+
 /* Contact Sales Section */
 
 .contact-sales {
@@ -1046,15 +1047,13 @@ th {
 
     background:
         linear-gradient(#0b1020, #0b1020) padding-box,
-        conic-gradient(
-            from var(--angle, 0deg),
+        conic-gradient(from var(--angle, 0deg),
             #080611,
             #8b5cf6,
             #38bdf8,
             #ffffff,
             #6d28d9,
-            #080611
-        ) border-box;
+            #080611) border-box;
 
     animation: lightningBorder 4s linear infinite;
 
@@ -1144,12 +1143,10 @@ th {
     border: none;
     border-radius: 8px;
 
-    background: linear-gradient(
-        90deg,
-        #6d28d9,
-        #2563eb,
-        #38bdf8
-    );
+    background: linear-gradient(90deg,
+            #6d28d9,
+            #2563eb,
+            #38bdf8);
 
     color: white;
     font-weight: bold;
@@ -1171,4 +1168,3 @@ th {
     margin-top: 15px;
     font-weight: bold;
 }
-
