@@ -833,3 +833,78 @@ th {
         transform: none;
     }
 }
+
+/* Monthly and Yearly Billing Switch */
+
+.billing-switch {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.billing-option {
+    padding: 12px 30px;
+    border: 2px solid var(--primary-color);
+    border-radius: 30px;
+    background: white;
+    color: var(--primary-color);
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.billing-option:hover {
+    transform: translateY(-2px);
+}
+
+.billing-option.active {
+    background: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Promo Code Section */
+
+.promo-section {
+    max-width: 500px;
+    margin: 35px auto;
+    padding: 25px;
+    text-align: center;
+    background-color: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.promo-section h3 {
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.promo-section input {
+    width: 65%;
+    padding: 12px;
+    margin: 15px 5px 15px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.promo-section button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--primary-color);
+    color: white;
+    cursor: pointer;
+}
+
+.promo-section button:hover {
+    opacity: 0.85;
+}
+
+#promo-message {
+    margin-top: 12px;
+    font-weight: bold;
+}
