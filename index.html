@@ -27,6 +27,7 @@
             <a href="#pricing">Pricing</a>
             <a href="#dashboard-buttons">Dashboard</a>
             <a href="#contact">Contact</a>
+            <a href="#contact-sales">Contact Sales</a>
         </nav>
 
     </header>
@@ -86,7 +87,7 @@
 
             <h2>Our Hosting Plans</h2>
 
-            
+            <!-- Billing Switch -->
             <div class="billing-switch">
 
                 <button type="button" id="monthly-btn" class="billing-option active">
@@ -99,7 +100,7 @@
 
             </div>
 
-            
+            <!-- Pricing Cards -->
             <div class="pricing-grid">
 
                 <article class="plan">
@@ -349,6 +350,72 @@
             <p>Email: support@wsplhosting.com</p>
 
             <p>Phone: +91 9876543210</p>
+
+        </section>
+
+        <!-- Contact Sales Section -->
+        <section id="contact-sales" class="contact-sales">
+
+            <div class="sales-content">
+                <h2>Contact Our Sales Team</h2>
+
+                <p>
+                    Need the right hosting solution for your business?
+                    Tell us what you need. Our sales team is ready to help.
+                </p>
+
+                <div class="sales-benefits">
+                    <p>✓ Personalized hosting recommendations</p>
+                    <p>✓ Flexible pricing options</p>
+                    <p>✓ Support for your business requirements</p>
+                </div>
+            </div>
+
+            <div class="sales-form-container">
+
+                <h3>Get in Touch</h3>
+
+                <form id="contact-form" novalidate>
+
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="Enter your name">
+                    <span class="field-error" id="name-error"></span>
+
+                    <label for="company">Company Name</label>
+                    <input type="text" id="company" placeholder="Enter company name">
+                    <span class="field-error" id="company-error"></span>
+
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email">
+                    <span class="field-error" id="email-error"></span>
+
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="Enter 10-digit phone number" maxlength="10">
+                    <span class="field-error" id="phone-error"></span>
+
+                    <label for="plan">Plan of Interest</label>
+                    <select id="plan">
+                        <option value="">Select a hosting plan</option>
+                        <option value="Starter">Starter Plan</option>
+                        <option value="Business">Business Plan</option>
+                        <option value="Pro">Pro Plan</option>
+                        <option value="Custom">Custom Hosting Plan</option>
+                    </select>
+                    <span class="field-error" id="plan-error"></span>
+
+                    <label for="message">Message</label>
+                    <textarea id="message" placeholder="Tell us about your hosting requirements"></textarea>
+                    <span class="field-error" id="message-error"></span>
+
+                    <button type="submit" class="sales-btn">
+                        Contact Sales
+                    </button>
+
+                    <p id="status" aria-live="polite"></p>
+
+                </form>
+
+            </div>
 
         </section>
 
