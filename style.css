@@ -908,3 +908,123 @@ th {
     margin-top: 12px;
     font-weight: bold;
 }
+/* Contact Sales Section */
+
+.contact-sales {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    padding: 70px 8%;
+    background: var(--secondary-color);
+}
+
+.sales-content {
+    flex: 1;
+}
+
+.sales-content h2 {
+    color: var(--primary-color);
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.sales-content p {
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.sales-benefits {
+    margin-top: 25px;
+}
+
+.sales-benefits p {
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+.sales-form-container {
+    flex: 1;
+    max-width: 500px;
+    width: 100%;
+    background: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+.sales-form-container h3 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.sales-form-container label {
+    display: block;
+    margin: 12px 0 6px;
+    font-weight: bold;
+}
+
+.sales-form-container input,
+.sales-form-container select,
+.sales-form-container textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.sales-form-container textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* Invalid field highlighting */
+
+.sales-form-container .invalid {
+    border: 2px solid red;
+    background-color: #fff5f5;
+    outline: none;
+}
+
+.field-error {
+    display: block;
+    color: red;
+    font-size: 13px;
+    margin-top: 5px;
+    min-height: 16px;
+}
+
+.sales-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px;
+    border: none;
+    border-radius: 6px;
+    background: var(--primary-color);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.sales-btn:hover {
+    opacity: 0.85;
+}
+
+#status {
+    margin-top: 15px;
+    font-weight: bold;
+    color: green;
+}
+
+@media (max-width: 768px) {
+    .contact-sales {
+        flex-direction: column;
+        padding: 45px 5%;
+    }
+
+    .sales-form-container {
+        max-width: 100%;
+    }
+}
+
