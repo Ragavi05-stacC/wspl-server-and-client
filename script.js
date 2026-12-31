@@ -351,3 +351,179 @@ function closePopup() {
         "none";
 
 }
+
+
+
+const monthlyBtn = document.querySelector("#monthly-btn");
+const yearlyBtn = document.querySelector("#yearly-btn");
+
+const starterPriceElement = document.querySelector("#starter-price");
+const businessPriceElement = document.querySelector("#business-price");
+const proPriceElement = document.querySelector("#pro-price");
+
+let currentBilling = "monthly";
+
+function updateBilling(type) {
+
+    currentBilling = type;
+
+    if (type === "monthly") {
+
+        starterPriceElement.textContent = "₹299/month";
+        businessPriceElement.textContent = "₹499/month";
+        proPriceElement.textContent = "₹899/month";
+
+        monthlyBtn.classList.add("active");
+        yearlyBtn.classList.remove("active");
+
+    } else {
+
+        starterPriceElement.textContent = "₹2990/year";
+        businessPriceElement.textContent = "₹4990/year";
+        proPriceElement.textContent = "₹8990/year";
+
+        yearlyBtn.classList.add("active");
+        monthlyBtn.classList.remove("active");
+    }
+}
+
+if (
+    monthlyBtn &&
+    yearlyBtn &&
+    starterPriceElement &&
+    businessPriceElement &&
+    proPriceElement
+) {
+
+    monthlyBtn.addEventListener("click", function () {
+        updateBilling("monthly");
+    });
+
+    yearlyBtn.addEventListener("click", function () {
+        updateBilling("yearly");
+    });
+}
+
+
+function selectPlan(planName, price) {
+
+    const priceInput = document.getElementById("price");
+
+    let selectedPrice = price;
+
+    if (currentBilling === "yearly") {
+        selectedPrice = price * 10;
+    }
+
+    if (priceInput) {
+        priceInput.value = selectedPrice;
+    }
+
+    console.log("Selected Plan:", planName);
+    console.log("Billing:", currentBilling);
+    console.log("Selected Price:", selectedPrice);
+
+    alert(
+        planName + " Plan selected!\n" +
+        "Billing: " + currentBilling + "\n" +
+        "Price: ₹" + selectedPrice
+    );
+}
+
+
+const promoInput = document.getElementById("promo-code");
+const applyPromoBtn = document.getElementById("apply-promo");
+const promoMessage = document.getElementById("promo-message");
+
+let selectedPlan = "";
+let selectedPlanPrice = 0;
+let promoApplied = false;
+
+function selectPlan(planName, price) {
+
+    selectedPlan = planName;
+    selectedPlanPrice = price;
+
+    const priceInput = document.getElementById("price");
+
+    let finalPrice = price;
+
+    if (currentBilling === "yearly") {
+        finalPrice = price * 10;
+    }
+
+    if (priceInput) {
+        priceInput.value = finalPrice;
+    }
+
+    promoApplied = false;
+
+    if (promoMessage) {
+        promoMessage.textContent = "";
+    }
+
+    console.log("Selected Plan:", selectedPlan);
+    console.log("Billing:", currentBilling);
+    console.log("Price:", finalPrice);
+
+    alert(planName + " Plan selected!");
+}
+
+if (applyPromoBtn) {
+
+    applyPromoBtn.addEventListener("click", function () {
+
+        const enteredCode = promoInput.value.trim().toUpperCase();
+
+        promoApplied = false;
+
+        if (enteredCode === "") {
+            promoMessage.textContent = "Please enter a promo code.";
+            promoMessage.style.color = "red";
+            return;
+        }
+
+        if (enteredCode !== "WSPL10") {
+            promoMessage.textContent = "Invalid promo code. Please try again.";
+            promoMessage.style.color = "red";
+            return;
+        }
+
+        if (currentBilling !== "yearly") {
+            promoMessage.textContent =
+                "WSPL10 is valid only for yearly billing.";
+            promoMessage.style.color = "red";
+            return;
+        }
+
+        if (selectedPlan !== "Business" && selectedPlan !== "Pro") {
+            promoMessage.textContent =
+                "WSPL10 is valid only for Business or Pro yearly plans.";
+            promoMessage.style.color = "red";
+            return;
+        }
+
+        const yearlyPrice = selectedPlanPrice * 10;
+        const discount = yearlyPrice * 0.10;
+        const finalPrice = yearlyPrice - discount;
+
+        promoApplied = true;
+
+        promoMessage.textContent =
+            "Success! 10% discount applied. Final Price: ₹" +
+            finalPrice.toFixed(2);
+
+        promoMessage.style.color = "green";
+
+        const priceInput = document.getElementById("price");
+
+        if (priceInput) {
+            priceInput.value = finalPrice;
+        }
+
+        console.log("Promo Code: WSPL10");
+        console.log("Discount: ₹" + discount);
+        console.log("Final Price: ₹" + finalPrice);
+
+    });
+}
